@@ -33,6 +33,8 @@ const RENEWABLE_SECTIONS = [
 
 const PAGE_SIZE_OPTIONS = [5, 10, 20, 'All'];
 
+const getTodayDateStr = () => new Date().toISOString().slice(0, 10);
+
 function createEmptyValuesMap() {
   const map = {};
   RENEWABLE_SECTIONS.forEach((sec) => {
@@ -40,6 +42,14 @@ function createEmptyValuesMap() {
     sec.fields.forEach((f) => {
       map[sec.id][f.key] = '';
     });
+  });
+  return map;
+}
+
+function createInitialDatesMap() {
+  const map = {};
+  RENEWABLE_SECTIONS.forEach((sec) => {
+    map[sec.id] = getTodayDateStr();
   });
   return map;
 }
@@ -68,6 +78,7 @@ export default function RenewableEnergy() {
     'wind-hydro-energy': 'Yes'
   });
 
+  const [datesBySection, setDatesBySection] = useState(createInitialDatesMap);
   const [valuesBySection, setValuesBySection] = useState(createEmptyValuesMap);
   const [records, setRecords] = useState([]);
   const [errorMsg, setErrorMsg] = useState('');
@@ -92,9 +103,14 @@ export default function RenewableEnergy() {
   const activeSection =
     RENEWABLE_SECTIONS.find((s) => s.id === selectedSectionId) || RENEWABLE_SECTIONS[0];
   const currentAnswer = answers[activeSection.id] || 'No';
+  const currentDate = datesBySection[activeSection.id] || getTodayDateStr();
   const currentValues = valuesBySection[activeSection.id] || {};
 
   const openFormModal = () => {
+    setDatesBySection((prev) => ({
+      ...prev,
+      [activeSection.id]: prev[activeSection.id] || getTodayDateStr()
+    }));
     setErrorMsg('');
     setIsFormModalOpen(true);
   };
@@ -119,6 +135,11 @@ export default function RenewableEnergy() {
     setErrorMsg('');
   };
 
+  const handleDateChange = (secId, dateVal) => {
+    setDatesBySection((prev) => ({ ...prev, [secId]: dateVal }));
+    if (errorMsg) setErrorMsg('');
+  };
+
   const handleFieldChange = (secId, fieldKey, val) => {
     setValuesBySection((prev) => ({
       ...prev,
@@ -138,6 +159,12 @@ export default function RenewableEnergy() {
       return;
     }
 
+    const entryDate = currentDate || getTodayDateStr();
+    if (!entryDate) {
+      setErrorMsg('Please select a Date before submitting.');
+      return;
+    }
+
     const savedFields = {};
     let hasValue = false;
 
@@ -154,6 +181,7 @@ export default function RenewableEnergy() {
 
     const newEntry = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      date: entryDate,
       sectionId: activeSection.id,
       sectionTitle: `${activeSection.number}. ${activeSection.title}`,
       question: activeSection.question,
@@ -163,6 +191,10 @@ export default function RenewableEnergy() {
 
     setRecords((prev) => [newEntry, ...prev]);
     setCurrentPage(1);
+    setDatesBySection((prev) => ({
+      ...prev,
+      [activeSection.id]: getTodayDateStr()
+    }));
     setValuesBySection((prev) => {
       const cleared = {};
       activeSection.fields.forEach((f) => {
@@ -231,7 +263,6 @@ export default function RenewableEnergy() {
         <main className="qre-main">
           <EnvironmentTopHeader activeKey="energy" />
 
-          {/* Header + Mini Pill Switcher */}
           <div className="qre-head">
             <div>
               <h1>Energy</h1>
@@ -262,7 +293,6 @@ export default function RenewableEnergy() {
             </div>
           </div>
 
-          {/* Horizontal Pill Tab Bar */}
           <nav className="qre-pill-bar" aria-label="Renewable energy categories">
             {RENEWABLE_SECTIONS.map((sec) => {
               const isSelected = sec.id === selectedSectionId;
@@ -280,7 +310,6 @@ export default function RenewableEnergy() {
             })}
           </nav>
 
-          {/* Compact Question + Yes/No + Conditional Add Button */}
           <section className="qre-card qre-qa-card" aria-label={activeSection.title}>
             <div className="qre-question-box">
               <p className="qre-question-text">{activeSection.question}</p>
@@ -320,7 +349,6 @@ export default function RenewableEnergy() {
             )}
           </section>
 
-          {/* Modal Form */}
           {currentAnswer === 'Yes' && isFormModalOpen && (
             <div
               className="qre-modal-backdrop"
@@ -346,6 +374,17 @@ export default function RenewableEnergy() {
                 </div>
 
                 <form className="qre-modal-body" onSubmit={handleSubmit}>
+                  <div className="qre-field">
+                    <label htmlFor={`${activeSection.id}-date`}>Date</label>
+                    <input
+                      id={`${activeSection.id}-date`}
+                      type="date"
+                      required
+                      value={currentDate}
+                      onChange={(e) => handleDateChange(activeSection.id, e.target.value)}
+                    />
+                  </div>
+
                   <div className="qre-fields-grid">
                     {activeSection.fields.map((field) => (
                       <div key={field.key} className="qre-field">
@@ -378,7 +417,6 @@ export default function RenewableEnergy() {
             </div>
           )}
 
-          {/* Records Table with Ash Header, Right-Aligned Show Selector & Pagination */}
           <section className="qre-card" aria-label="Submitted records table">
             <div className="qre-table-meta-bar">
               <label className="qre-show-select-wrap">
@@ -404,6 +442,7 @@ export default function RenewableEnergy() {
                 <thead>
                   <tr>
                     <th>No.</th>
+                    <th>Date</th>
                     {activeSection.fields.map((field) => (
                       <th key={field.key}>{field.label}</th>
                     ))}
@@ -413,7 +452,7 @@ export default function RenewableEnergy() {
                 <tbody>
                   {paginatedRecords.length === 0 ? (
                     <tr>
-                      <td colSpan={activeSection.fields.length + 2} className="qre-empty">
+                      <td colSpan={activeSection.fields.length + 3} className="qre-empty">
                         No entries added yet. Select &ldquo;Yes&rdquo; and click &ldquo;+ Add Entry&rdquo; to add a record.
                       </td>
                     </tr>
@@ -423,6 +462,7 @@ export default function RenewableEnergy() {
                         <td>
                           <span className="qre-row-num">{startIndex + index + 1}</span>
                         </td>
+                        <td className="qre-val-cell">{row.date || '—'}</td>
                         {activeSection.fields.map((field) => (
                           <td key={field.key} className="qre-val-cell">
                             {row.details?.[field.key] || '—'}
@@ -528,7 +568,6 @@ const css = `
 .qre-show-select{height:28px;padding:0 8px;border:1px solid #d1d5db;border-radius:999px;background:#ffffff;
   color:#133318;font-size:11px;font-weight:600;cursor:pointer}
 
-/* Horizontal Pill Bar */
 .qre-pill-bar{position:relative;z-index:10;display:flex;align-items:center;gap:4px;flex-wrap:wrap;width:100%;
   background:#ffffff;border:1px solid #e5e7eb;border-radius:999px;padding:4px;overflow:visible}
 
@@ -577,7 +616,6 @@ const css = `
   box-shadow:0 3px 8px rgba(13,54,21,0.2), inset 0 1px 1px rgba(255,255,255,0.42)}
 .qre-btn-primary:hover{filter:brightness(1.05)}
 
-/* Dynamic Column Table with Ash Header & Row Numbers */
 .qre-table-wrap{width:100%;overflow-x:auto;background:#ffffff}
 .qre-table{width:100%;border-collapse:separate;border-spacing:0;font-size:11px;background:#ffffff}
 .qre-table th,.qre-table td{padding:9px 11px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:middle;line-height:1.3}
@@ -590,7 +628,7 @@ const css = `
 .qre-table tbody tr:hover td{background:#fafafa}
 .qre-row-num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;
   border-radius:999px;background:#ffffff;color:#166534;border:1px solid #d1d5db;font-weight:700;font-size:11px}
-.qre-val-cell{color:#112b14;font-weight:500;min-width:130px;word-break:break-word}
+.qre-val-cell{color:#112b14;font-weight:500;min-width:110px;word-break:break-word}
 
 .qre-empty{text-align:center !important;color:#6b7280;padding:14px 10px !important;font-size:11px !important;background:#ffffff !important}
 
@@ -598,7 +636,6 @@ const css = `
   padding:4px 11px;font-size:10.5px;font-weight:600;white-space:nowrap;transition:background 0.15s ease}
 .qre-btn-remove:hover{background:#fef2f2}
 
-/* Pagination */
 .qre-pagination{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #e5e7eb}
 .qre-page-info{font-size:11px;color:#4b6b4f;font-weight:500}
 .qre-page-controls{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
