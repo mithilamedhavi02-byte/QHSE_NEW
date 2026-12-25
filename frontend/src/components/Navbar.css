@@ -1,0 +1,328 @@
+.qhse-rail-outer {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+  user-select: none;
+}
+
+.qhse-rail-outer.is-expanded {
+  align-items: stretch !important;
+}
+
+/* Logo Above Navbar */
+.qhse-rail-logo-wrap {
+  width: 100% !important;
+  min-height: 36px !important;
+  max-height: 38px !important;
+  padding: 2px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.qhse-rail-logo-img {
+  max-width: 100% !important;
+  max-height: 32px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.qhse-rail-shell {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  z-index: 20 !important;
+  background: linear-gradient(
+    180deg,
+    #2d8f40 0%,
+    #1e6c2e 52%,
+    #134b1e 100%
+  ) !important;
+  border: 1px solid rgba(134, 239, 172, 0.52) !important;
+  border-bottom: 3px solid #0d3615 !important;
+  border-radius: 26px !important;
+  padding: 10px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  box-shadow:
+    0 12px 24px rgba(13, 54, 21, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+  transition: border-radius 0.25s ease, padding 0.25s ease !important;
+  overflow: hidden !important;
+}
+
+.qhse-rail-shell::before {
+  content: '';
+  position: absolute;
+  top: -18%;
+  left: -35%;
+  width: 175%;
+  height: 44%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.qhse-rail-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.qhse-rail-shell.is-expanded {
+  align-items: stretch !important;
+  border-radius: 22px !important;
+  padding: 10px 8px !important;
+}
+
+/* Middle Nav Items */
+.qhse-rail-list {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.qhse-rail-shell.is-expanded .qhse-rail-list {
+  align-items: stretch !important;
+}
+
+.qhse-rail-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Exact Circle when collapsed */
+.qhse-rail-item {
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  flex-shrink: 0 !important;
+  transition:
+    width 0.2s ease,
+    border-radius 0.2s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.qhse-rail-shell.is-expanded .qhse-rail-item {
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 999px !important;
+  padding: 0 5px !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+.qhse-rail-item:hover {
+  background: rgba(134, 239, 172, 0.18) !important;
+  border-color: rgba(187, 247, 208, 0.28) !important;
+}
+
+.qhse-rail-item.is-active {
+  background: linear-gradient(
+    180deg,
+    #379c4b 0%,
+    #228238 55%,
+    #145722 100%
+  ) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(187, 247, 208, 0.62) !important;
+  border-bottom: 2px solid #0d3615 !important;
+  box-shadow:
+    0 5px 12px rgba(10, 42, 16, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+}
+
+.qhse-rail-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 30% 25%, #379c4b 0%, #195d28 75%, #12441d 100%) !important;
+  border: 1px solid rgba(187, 247, 208, 0.45) !important;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  color: #ffffff !important;
+}
+
+.qhse-rail-label {
+  display: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffffff !important;
+}
+
+.qhse-rail-shell.is-expanded .qhse-rail-label {
+  display: inline-block !important;
+}
+
+.qhse-rail-nav-img,
+.qhse-rail-dashboard-img {
+  width: 15px !important;
+  height: 15px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Bottom Logout Circle / Pill */
+.qhse-rail-footer {
+  width: 100% !important;
+  padding-bottom: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.qhse-rail-logout {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(187, 247, 208, 0.55) !important;
+  border-bottom: 2px solid #0d3615 !important;
+  background: linear-gradient(
+    180deg,
+    #349647 0%,
+    #1e6c2e 55%,
+    #12471d 100%
+  ) !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  cursor: pointer !important;
+  box-shadow:
+    0 5px 12px rgba(10, 42, 16, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.36) !important;
+  transition:
+    width 0.2s ease,
+    border-radius 0.2s ease,
+    background 0.18s ease,
+    filter 0.18s ease;
+}
+
+.qhse-rail-shell.is-expanded .qhse-rail-logout {
+  width: 100% !important;
+  height: 38px !important;
+  border-radius: 999px !important;
+  padding: 0 5px !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+.qhse-rail-logout:hover {
+  filter: brightness(1.06) !important;
+}
+
+.qhse-rail-logout-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 30% 25%, #3ca650 0%, #175724 80%) !important;
+  border: 1px solid rgba(187, 247, 208, 0.45) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.qhse-rail-logout-text {
+  display: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  white-space: nowrap;
+}
+
+.qhse-rail-shell.is-expanded .qhse-rail-logout-text {
+  display: inline-block !important;
+}
+
+@media (max-width: 760px) {
+  .qhse-rail-outer,
+  .qhse-rail-outer.is-expanded {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .qhse-rail-shell,
+  .qhse-rail-shell.is-expanded {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 20px !important;
+    padding: 10px 12px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+
+  .qhse-rail-logo-wrap {
+    width: auto !important;
+    min-height: 36px !important;
+    max-height: none !important;
+  }
+
+  .qhse-rail-logo-img {
+    max-height: 34px !important;
+  }
+
+  .qhse-rail-label,
+  .qhse-rail-shell.is-expanded .qhse-rail-label,
+  .qhse-rail-logout-text,
+  .qhse-rail-shell.is-expanded .qhse-rail-logout-text {
+    display: inline-flex !important;
+  }
+}
